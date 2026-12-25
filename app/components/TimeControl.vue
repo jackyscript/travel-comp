@@ -1,54 +1,26 @@
 <template>
-  <div class="d-flex align-center mb-4 ga-1">
-    <span
-      class="text-body-1 text-medium-emphasis"
-      style="cursor: pointer"
-      @click="openPickerDialog"
-    >
-      <template v-if="modelValue">{{ customLabel }}</template>
-      <template v-else>
-        {{ formattedTime }} | {{ formattedDate }}
-        <template v-if="autoRefresh">
-          | {{ t("common.nextUpdateIn", { count: countdown }) }}
-        </template>
-      </template>
-    </span>
-    <v-btn
-      v-if="modelValue"
-      @click="resetToNow"
-      variant="text"
-      color="primary"
-      size="small"
-      class="text-body-2"
-    >
-      {{ t("common.now") }}
-    </v-btn>
+  <div>
+    <template v-if="modelValue">{{ customLabel }}</template>
+    <template v-else>
+      <v-btn variant="tonal" color="secondary" class="font-weight-bold" @click="openPickerDialog"><v-icon>mdi-bus-clock</v-icon><span
+          class="ml-1">{{ formattedTime
+          }} | {{ formattedDate }}</span></v-btn>
+    </template>
+    <template v-if="autoRefresh">
+      <div class="text-medium-emphasis text-label-large my-2">{{ t("common.nextUpdateIn", { count: countdown })
+      }}</div>
+    </template>
   </div>
+  <v-btn v-if="modelValue" @click="resetToNow" variant="text" color="primary" size="small">
+    {{ t("common.now") }}
+  </v-btn>
   <v-bottom-sheet v-model="dialogVisible" max-width="400" inset>
     <v-card>
       <v-card-text class="pb-0 pt-2">
-        <v-date-picker
-          v-model="datePickerValue"
-          :min="minDate"
-          :max="maxDate"
-          hide-header
-          hide-weekdays
-          no-month-picker
-          tile
-          :elevation="0"
-          :control-height="36"
-          control-variant="modal"
-        />
-        <v-time-picker
-          v-model="timePickerValue"
-          density="compact"
-          format="24hr"
-          hide-header
-          tile
-          variant="input"
-          :elevation="0"
-          class="mt-2"
-        />
+        <v-date-picker v-model="datePickerValue" :min="minDate" :max="maxDate" hide-header hide-weekdays no-month-picker
+          tile :elevation="0" :control-height="36" control-variant="modal" />
+        <v-time-picker v-model="timePickerValue" density="compact" format="24hr" hide-header tile variant="input"
+          :elevation="0" class="mt-2" />
       </v-card-text>
       <v-card-actions>
         <v-btn variant="text" color="primary" @click="resetToNow">
